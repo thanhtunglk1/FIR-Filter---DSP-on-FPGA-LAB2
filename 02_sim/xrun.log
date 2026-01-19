@@ -1,0 +1,111 @@
+xrun(64): 20.09-s001: (c) Copyright 1995-2020 Cadence Design Systems, Inc.
+TOOL:	xrun(64)	20.09-s001: Started on Nov 19, 2025 at 08:35:15 EST
+xrun
+	+xm64bit
+	-sv
+	-f ../02_sim/flist.f
+		../00_src/adder_flex_no_carry.sv
+		../00_src/compare_great_than.sv
+		../00_src/lfsr.sv
+		../00_src/phase_accummulator.sv
+		../00_src/single_port_RAM.sv
+		../00_src/wave_ecg.sv
+		../00_src/wave_gen.sv
+		../00_src/wave_sine.sv
+		../00_src/wave_square.sv
+		../00_src/wave_triangle.sv
+		../00_src/fir_fold.sv
+		../00_src/fir_sym_trans.sv
+		../00_src/codec_data.sv
+		../01_tb/audio_tb.sv
+	-timescale 1ns/1ns
+	+ntb_random_seed=automatic
+	+access+rcw
+
+   User defined plus("+") options:
+	+ntb_random_seed=automatic
+
+Recompiling... reason: file '../00_src/adder_flex_no_carry.sv' is newer than expected.
+	expected: Tue Jul 15 22:58:59 2025
+	actual:   Fri Nov 14 12:10:06 2025
+file: ../00_src/adder_flex_no_carry.sv
+	module worklib.adder_flex_no_carry:sv
+		errors: 0, warnings: 0
+file: ../00_src/compare_great_than.sv
+	module worklib.compare_great_than:sv
+		errors: 0, warnings: 0
+file: ../00_src/wave_square.sv
+	module worklib.wave_square:sv
+		errors: 0, warnings: 0
+file: ../00_src/wave_triangle.sv
+	module worklib.wave_triangle:sv
+		errors: 0, warnings: 0
+		Caching library 'worklib' ....... Done
+	Elaborating the design hierarchy:
+	Top level design units:
+		wave_gen
+		fir_fold
+		codec_data
+		audio_tb
+xmelab: *W,DSEMEL: This SystemVerilog design will be simulated as per IEEE 1800-2009 SystemVerilog simulation semantics. Use -disable_sem2009 option for turning off SV 2009 simulation semantics.
+	Building instance overlay tables: .................... Done
+	Generating native compiled code:
+		worklib.wave_square:sv <0x660234f3>
+			streams:  10, words:  2942
+		worklib.wave_triangle:sv <0x3f6cfdfd>
+			streams:   7, words:  1896
+		worklib.compare_great_than:sv <0x6cd0a26e>
+			streams:  13, words:  5689
+		worklib.adder_flex_no_carry:sv <0x68d6c7b7>
+			streams:   8, words:  2548
+		worklib.adder_flex_no_carry:sv <0x35204f1c>
+			streams:  10, words:  2612
+		worklib.adder_flex_no_carry:sv <0x55b27fd9>
+			streams:  10, words:  2675
+	Building instance specific data structures.
+	Loading native compiled code:     .................... Done
+	Design hierarchy summary:
+		                 Instances  Unique
+		Modules:                97      22
+		Registers:             274     121
+		Scalar wires:          143       -
+		Expanded wires:         18       2
+		Vectored wires:        359       -
+		Always blocks:         112      30
+		Initial blocks:          8       5
+		Cont. assignments:     121      50
+		Pseudo assignments:    250      76
+		Sparse arrays:           1       -
+		Simulation timescale:  1ns
+	Writing initial simulation snapshot: worklib.wave_gen:sv
+Loading snapshot worklib.wave_gen:sv .................... Done
+xmsim: *W,DSEM2009: This SystemVerilog design is simulated as per IEEE 1800-2009 SystemVerilog simulation semantics. Use -disable_sem2009 option for turning off SV 2009 simulation semantics.
+xcelium> source /opt/cadence/XCELIUM2009/tools/xcelium/files/xmsimrc
+xcelium> run
+xmsim: *W,RMEMAR: $readmem warning: address incremented out of range. Too many data words read
+	at line 257 of file "../04_cof/sine_wave_0.1.txt". Current address: 256, address range: [0:255].
+            File: ../00_src/single_port_RAM.sv, line = 16, pos = 34
+           Scope: wave_gen.sine.sine_rom
+            Time: 0 FS + 0
+
+xmsim: *W,RMEMAR: $readmem warning: address incremented out of range. Too many data words read
+	at line 257 of file "../04_cof/sine_wave_0.1.txt". Current address: 256, address range: [0:255].
+            File: ../00_src/single_port_RAM.sv, line = 16, pos = 34
+           Scope: wave_gen.sine_noise.sine_rom
+            Time: 0 FS + 0
+
+xmsim: *W,RMEMNOF: $readmem error: open failed on file "E:/virtual_machine/coff.hex".
+            File: ../00_src/fir_fold.sv, line = 19, pos = 38
+           Scope: fir_fold
+            Time: 0 FS + 0
+
+xmsim: *W,LMTMSG: unpacked array at "audio_tb.audio_rom.ram" of 1048576 elements exceeds limit of 16384 - not probed
+ Use 'probe -create -unpacked 1048576' to adjust limit.
+xmsim: *W,LMTMSG: packed array at "audio_tb.lowpass_filter_fir.sum_result" of 5280 elements exceeds limit of 4096 - not probed
+ Use 'probe -create -packed 5280' to adjust limit.
+xmsim: *W,LMTMSG: packed array at "audio_tb.lowpass_filter_fir.sum_delay" of 5280 elements exceeds limit of 4096 - not probed
+ Use 'probe -create -packed 5280' to adjust limit.
+Simulation complete via $finish(1) at time 7225135 NS + 2
+../01_tb/audio_tb.sv:66         $finish;
+xcelium> exit
+TOOL:	xrun(64)	20.09-s001: Exiting on Nov 19, 2025 at 08:35:49 EST  (total: 00:00:34)

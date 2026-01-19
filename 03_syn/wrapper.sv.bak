@@ -1,0 +1,81 @@
+module wrapper (
+    input  logic        CLOCK_50        ,
+    input  logic  [9:0] SW              ,
+    input  logic  [3:0] KEY             ,
+	 output logic  [9:0] LEDR				 ,
+
+    inout  wire         FPGA_I2C_SDAT   ,
+    output logic        FPGA_I2C_SCLK   ,
+
+    output logic        AUD_XCK         ,
+    output logic        AUD_BCLK        ,
+    input  logic        AUD_ADCDAT      ,
+    output logic        AUD_ADCLRCK     ,
+    output logic        AUD_DACDAT      ,
+    output logic        AUD_DACLRCK 
+);
+
+	 parameter COEFF_LINK = "E:/virtual_machine/coff.txt";
+	 
+	 assign LEDR[9] = SW[9];
+	 assign LEDR[8] = SW[8];
+	 assign LEDR[7] = config_done;
+	 
+
+    logic config_done;
+
+    logic CLOCK_12, samp_tick_en, locked;
+
+    logic [23:0] p2s_dac, s2p_adc, fir_out;
+	 
+	 assign p2s_dac = SW[8] ? fir_out : s2p_adc;
+	 
+	PLL div(
+		.refclk(CLOCK_50),   //  refclk.clk
+		.rst(1'b0),      //   reset.reset
+		.outclk_0(CLOCK_12), // outclk0.clk
+		.locked(locked)    //  locked.export
+	);
+	//assign CLOCK_12 = CLOCK_50;
+
+fir_sym_trans #( //FIR symmetric - transposed form
+    .FIR_LENGTH(111),
+    .DATA_WIDTH(24),
+    .COEF_WIDTH(16),
+    //parameter COEFF_LINK = "../04_fir_cof/lowpass_250.txt"
+    .COEFF_LINK(COEFF_LINK)
+) fir_filter (
+    .i_clk(CLOCK_12)                              ,
+    .i_rst_n(SW[9])                            ,
+    .i_clk_fir(samp_tick_en)                          ,
+    .i_data(s2p_adc)   ,
+    .o_data(fir_out)
+);
+	 
+    config_codec #(
+        .DEPTH(11)
+    ) codec_config_i2c (
+        .i_clk  (CLOCK_12), 
+        .i_rst_n(SW[9]),
+        .o_done (config_done), 
+        .o_scl  (FPGA_I2C_SCLK),
+        .io_sda (FPGA_I2C_SDAT)
+    );
+
+    assign AUD_XCK = CLOCK_12;
+
+    codec_data codec_trans_rec (
+        .i_clk        (CLOCK_12),    //  12MHz - MCLK
+        .i_rst_n      (SW[9]),
+        .i_config_done(config_done), // done kick signal from i2c_config
+        .i_p2s_in     (p2s_dac),     // data need DAC
+        .o_s2p_out    (s2p_adc),     // only left channel
+        .o_bclk       (AUD_BCLK),    // 240kHz ( 40:60 - 0:1)
+        .o_daclrck    (AUD_DACLRCK), //  48kHz ( 50:50 - 0:1) 
+        .o_adclrck    (AUD_ADCLRCK), //  48kHz ( 50:50 - 0:1)   
+        .o_sample_tick(samp_tick_en),//  48kHz (249: 1 - 0:1) 
+        .i_adc_dat    (AUD_ADCDAT),
+        .o_dac_dat    (AUD_DACDAT)
+    );
+
+endmodule

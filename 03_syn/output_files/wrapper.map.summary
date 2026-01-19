@@ -1,0 +1,17 @@
+Analysis & Synthesis Status : Successful - Wed Dec 10 11:00:57 2025
+Quartus Prime Version : 24.1std.0 Build 1077 03/04/2025 SC Lite Edition
+Revision Name : wrapper
+Top-level Entity Name : wrapper
+Family : Cyclone V
+Logic utilization (in ALMs) : N/A
+Total registers : 8102
+Total pins : 33
+Total virtual pins : 0
+Total block memory bits : 0
+Total DSP Blocks : 58
+Total HSSI RX PCSs : 0
+Total HSSI PMA RX Deserializers : 0
+Total HSSI TX PCSs : 0
+Total HSSI PMA TX Serializers : 0
+Total PLLs : 1
+Total DLLs : 0
